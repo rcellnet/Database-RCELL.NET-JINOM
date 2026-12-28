@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080B09" />
+  <meta name="description" content="RCELL.NET JINOM BOGOR — Internet fiber dari tetangga. Paket mulai Rp 120.000/bulan. Daftar online, cek tagihan, bantuan 24/7 via WhatsApp." />
+  <title>RCELL.NET JINOM BOGOR — Internet dari Tetangga</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#080B09',
+              card: '#0F1511',
+              cardLight: '#121B15',
+              emerald: '#10B981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #080B09;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Animasi halus untuk transisi tab */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Efek glow emerald tipis */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(8, 11, 9, 0) 65%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+  <!-- ==================== NAVBAR STICKY ==================== -->
+  <header class="sticky top-0 z-50 border-b border-emerald-900/40 bg-[#080B09]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-black transition-colors">
+          <i data-lucide="wifi" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-emerald-400 leading-none">
+            RCELL.NET <span class="text-white">JINOM BOGOR</span>
+          </h1>
+          <p class="text-[11px] text-gray-400 mt-0.5">#InternetDariTetangga</p>
+        </div>
+      </a>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-gray-300">
+        <a href="#paket" class="px-3 py-2 rounded-lg hover:text-emerald-400 hover:bg-emerald-500/10 transition">Paket</a>
+        <button type="button" onclick="openServiceTab('daftar')" class="px-3 py-2 rounded-lg hover:text-emerald-400 hover:bg-emerald-500/10 transition">Daftar Baru</button>
+        <button type="button" onclick="openServiceTab('tagihan')" class="px-3 py-2 rounded-lg hover:text-emerald-400 hover:bg-emerald-500/10 transition">Cek Tagihan</button>
+        <button type="button" onclick="openServiceTab('gangguan')" class="px-3 py-2 rounded-lg hover:text-emerald-400 hover:bg-emerald-500/10 transition">Lapor Gangguan</button>
+      </nav>
+
+      <!-- Tombol CTA Desktop & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openServiceTab('daftar')" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm px-4 py-2 rounded-xl transition shadow-lg shadow-emerald-500/20">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>Daftar Online</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-emerald-900/60 text-gray-300 hover:text-emerald-400 hover:bg-emerald-500/10 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-emerald-900/40 bg-[#0B100D] px-4 py-3 space-y-1">
+      <a href="#paket" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-emerald-500/10 hover:text-emerald-400">Paket Wi-Fi</a>
+      <button type="button" onclick="openServiceTab('daftar'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-emerald-500/10 hover:text-emerald-400">Daftar Baru</button>
+      <button type="button" onclick="openServiceTab('tagihan'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-emerald-500/10 hover:text-emerald-400">Cek Tagihan</button>
+      <button type="button" onclick="openServiceTab('gangguan'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-emerald-500/10 hover:text-emerald-400">Lapor Gangguan 24/7</button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative hero-glow pt-14 pb-16 sm:pt-20 sm:pb-20 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Badge Highlight -->
+      <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Fiber Unlimited • Bogor Barat &amp; Ciomas</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-5">
+        Internet Cepat &amp; Stabil <br class="hidden sm:block" />
+        Langsung <span class="text-emerald-400">dari Tetangga</span>
+      </h2>
+
+      <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Nikmati koneksi fiber optik murni tanpa batas kuota mulai dari
+        <strong class="text-white">Rp 120.000/bulan</strong>. Pemasangan cepat, cek tagihan online, dan bantuan teknisi 24/7 langsung via WhatsApp.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <button type="button" onclick="openServiceTab('daftar')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-7 py-3.5 rounded-xl transition shadow-lg shadow-emerald-500/25">
+          <i data-lucide="user-plus" class="w-5 h-5"></i>
+          <span>Daftar Online Sekarang</span>
+        </button>
+        <a href="#paket" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-emerald-700/80 hover:border-emerald-400 bg-emerald-950/30 text-emerald-300 font-semibold px-7 py-3.5 rounded-xl transition">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+          <span>Lihat Paket</span>
+        </a>
+      </div>
+
+      <!-- Mini Trust Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mt-12 pt-8 border-t border-emerald-900/40">
+        <div class="flex flex-col items-center">
+          <span class="text-xl sm:text-2xl font-extrabold text-white">100%</span>
+          <span class="text-xs text-gray-400 mt-0.5">Unlimited Tanpa FUP</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-xl sm:text-2xl font-extrabold text-emerald-400">24/7</span>
+          <span class="text-xs text-gray-400 mt-0.5">Support WhatsApp</span>
+        </div>
+        <div class="col-span-2 sm:col-span-1 flex flex-col items-center">
+          <span class="text-xl sm:text-2xl font-extrabold text-white">Rp 120rb</span>
+          <span class="text-xs text-gray-400 mt-0.5">Mulai per Bulan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PILIHAN PAKET WI-FI ==================== -->
+  <section id="paket" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 scroll-mt-20">
+    <div class="text-center mb-10">
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Pilihan Paket Wi-Fi</h3>
+      <p class="text-sm sm:text-base text-gray-400">Pilih kecepatan yang paling pas untuk kebutuhan rumah atau usaha Anda.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 items-stretch">
+      <!-- Paket 1: Hemat -->
+      <div class="bg-[#0F1511] border border-emerald-900/60 hover:border-emerald-500/60 rounded-2xl p-6 sm:p-7 flex flex-col transition duration-300">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="text-lg font-bold text-white">Paket Hemat</h4>
+          <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="home" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div class="my-3">
+          <span class="text-3xl sm:text-4xl font-extrabold text-emerald-400">Rp 120.000</span>
+          <span class="text-sm text-gray-400">/bln</span>
+        </div>
+        <p class="text-xs text-gray-400 mb-5">Cocok untuk rumah tangga kecil &amp; browsing harian.</p>
+        <ul class="text-sm text-gray-300 space-y-3 mb-7 flex-1">
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Fiber Unlimited Tanpa FUP</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Ideal untuk 2–4 perangkat</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Lancar sosmed &amp; belajar online</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Bantuan teknis WA 24/7</span></li>
+        </ul>
+        <button type="button" onclick="pilihPaket('Paket Hemat', 'Rp 120.000')" class="w-full py-3 rounded-xl border border-emerald-500/80 text-emerald-400 hover:bg-emerald-500 hover:text-black font-semibold text-sm transition">
+          Pilih Paket Ini
+        </button>
+      </div>
+
+      <!-- Paket 2: Keluarga (Paling Laris) -->
+      <div class="bg-[#121B15] border-2 border-emerald-500 rounded-2xl p-6 sm:p-7 flex flex-col relative shadow-xl shadow-emerald-500/10 md:-translate-y-2">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+          Paling Laris
+        </span>
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="text-lg font-bold text-white">Paket Keluarga</h4>
+          <span class="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div class="my-3">
+          <span class="text-3xl sm:text-4xl font-extrabold text-emerald-400">Rp 175.000</span>
+          <span class="text-sm text-gray-400">/bln</span>
+        </div>
+        <p class="text-xs text-gray-400 mb-5">Pilihan favorit keluarga untuk streaming &amp; WFH.</p>
+        <ul class="text-sm text-gray-200 space-y-3 mb-7 flex-1">
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Fiber Unlimited Tanpa FUP</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Ideal untuk 4–7 perangkat</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Streaming HD &amp; gaming stabil</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Bantuan teknis WA 24/7</span></li>
+        </ul>
+        <button type="button" onclick="pilihPaket('Paket Keluarga', 'Rp 175.000')" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+          Pilih Paket Ini
+        </button>
+      </div>
+
+      <!-- Paket 3: Bisnis / Gamers -->
+      <div class="bg-[#0F1511] border border-emerald-900/60 hover:border-emerald-500/60 rounded-2xl p-6 sm:p-7 flex flex-col transition duration-300">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="text-lg font-bold text-white">Paket Bisnis / Gamers</h4>
+          <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div class="my-3">
+          <span class="text-3xl sm:text-4xl font-extrabold text-emerald-400">Rp 250.000</span>
+          <span class="text-sm text-gray-400">/bln</span>
+        </div>
+        <p class="text-xs text-gray-400 mb-5">Untuk usaha, CCTV, live streaming &amp; gaming berat.</p>
+        <ul class="text-sm text-gray-300 space-y-3 mb-7 flex-1">
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Fiber Unlimited Tanpa FUP</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Prioritas bandwidth &amp; ping rendah</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Optimal untuk banyak perangkat</span></li>
+          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Dukungan teknisi prioritas 24/7</span></li>
+        </ul>
+        <button type="button" onclick="pilihPaket('Paket Bisnis / Gamers', 'Rp 250.000')" class="w-full py-3 rounded-xl border border-emerald-500/80 text-emerald-400 hover:bg-emerald-500 hover:text-black font-semibold text-sm transition">
+          Pilih Paket Ini
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL LAYANAN PELANGGAN (3 TAB) ==================== -->
+  <section id="layanan" class="max-w-3xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+    <div class="text-center mb-8">
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Panel Layanan Pelanggan</h3>
+      <p class="text-sm sm:text-base text-gray-400">Daftar pasang baru, cek status/tagihan, atau lapor gangguan langsung dalam satu tempat.</p>
+    </div>
+
+    <!-- Navigasi 3 Tab -->
+    <div class="grid grid-cols-3 gap-1.5 sm:gap-2 p-1.5 bg-[#0F1511] border border-emerald-900/60 rounded-2xl mb-6">
+      <button type="button" id="tabBtn-daftar" onclick="switchTab('daftar')" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        <i data-lucide="user-plus" class="w-4 h-4"></i>
+        <span>Daftar Baru</span>
+      </button>
+      <button type="button" id="tabBtn-tagihan" onclick="switchTab('tagihan')" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        <i data-lucide="search" class="w-4 h-4"></i>
+        <span>Cek Tagihan</span>
+      </button>
+      <button type="button" id="tabBtn-gangguan" onclick="switchTab('gangguan')" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        <i data-lucide="wrench" class="w-4 h-4"></i>
+        <span>Lapor Gangguan</span>
+      </button>
+    </div>
+
+    <!-- Container Isi Tab -->
+    <div class="bg-[#0F1511] border border-emerald-900/60 rounded-2xl p-6 sm:p-8 shadow-2xl">
+
+      <!-- ===== TAB 1: DAFTAR PASANG BARU ===== -->
+      <div id="tabPanel-daftar" class="tab-panel fade-in">
+        <div class="mb-6">
+          <h4 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-emerald-400"></i>
+            Daftar Pasang Baru
+          </h4>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">Isi data di bawah. Data akan tersimpan otomatis dan langsung terhubung ke WhatsApp Admin.</p>
+        </div>
+
+        <form id="formDaftar" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="daftarNama" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Nama Lengkap</label>
+              <input type="text" id="daftarNama" required placeholder="Contoh: Budi Santoso" class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+            <div>
+              <label for="daftarWa" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">No WhatsApp</label>
+              <input type="tel" id="daftarWa" required placeholder="Contoh: 081234567890" class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="daftarWilayah" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Wilayah</label>
+              <select id="daftarWilayah" required class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                <option value="Bogor Barat">Bogor Barat</option>
+                <option value="Ciomas">Ciomas</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label for="daftarPaket" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Pilihan Paket</label>
+              <select id="daftarPaket" required class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                <option value="Paket Hemat|Rp 120.000">Paket Hemat — Rp 120.000/bln</option>
+                <option value="Paket Keluarga|Rp 175.000">Paket Keluarga — Rp 175.000/bln</option>
+                <option value="Paket Bisnis / Gamers|Rp 250.000">Paket Bisnis / Gamers — Rp 250.000/bln</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="daftarAlamat" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Alamat Lengkap &amp; Patokan</label>
+            <textarea id="daftarAlamat" rows="3" required placeholder="Jl. ... RT 01 / RW 02, warna pagar / dekat masjid..." class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
+          </div>
+
+          <button type="submit" id="btnDaftar" class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-black font-bold py-3 rounded-xl transition shadow-lg shadow-emerald-500/20">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Kirim Pendaftaran &amp; Konfirmasi WA</span>
+          </button>
+        </form>
+
+        <!-- Feedback Status Daftar -->
+        <div id="feedbackDaftar" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+      </div>
+
+      <!-- ===== TAB 2: CEK STATUS & TAGIHAN ===== -->
+      <div id="tabPanel-tagihan" class="tab-panel hidden fade-in">
+        <div class="mb-6">
+          <h4 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="receipt" class="w-5 h-5 text-emerald-400"></i>
+            Cek Status &amp; Tagihan
+          </h4>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">Masukkan nomor WhatsApp terdaftar untuk melihat status pendaftaran Anda.</p>
+        </div>
+
+        <form id="formTagihan" class="flex flex-col sm:flex-row gap-3 mb-5">
+          <input type="text" id="tagihanQuery" required placeholder="Masukkan nomor WhatsApp terdaftar" class="flex-1 bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition" />
+          <button type="submit" id="btnTagihan" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-black font-bold px-6 py-2.5 rounded-xl transition">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>Cek Data</span>
+          </button>
+        </form>
+
+        <!-- Hint demo mode -->
+        <p id="demoNotice" class="hidden text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 mb-4">
+          Mode Demo Aktif (karena <code>SCRIPT_URL</code> belum diisi). Coba cari: <strong>Budi</strong>, <strong>Siti</strong>, atau <strong>081234567890</strong>.
+        </p>
+
+        <!-- Hasil Pencarian Tagihan -->
+        <div id="hasilTagihan" class="space-y-3"></div>
+      </div>
+
+      <!-- ===== TAB 3: LAPOR GANGGUAN 24/7 ===== -->
+      <div id="tabPanel-gangguan" class="tab-panel hidden fade-in">
+        <div class="mb-6">
+          <h4 class="text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="headset" class="w-5 h-5 text-emerald-400"></i>
+            Lapor Gangguan 24/7
+          </h4>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">Ada kendala koneksi? Laporkan di sini agar teknisi kami segera menindaklanjuti.</p>
+        </div>
+
+        <form id="formGangguan" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="gangguanNama" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Nama Pelanggan</label>
+              <input type="text" id="gangguanNama" required placeholder="Nama sesuai pendaftaran" class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+            <div>
+              <label for="gangguanWa" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">No WhatsApp</label>
+              <input type="tel" id="gangguanWa" required placeholder="Contoh: 081234567890" class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="gangguanWilayah" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Wilayah</label>
+              <select id="gangguanWilayah" required class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                <option value="Bogor Barat">Bogor Barat</option>
+                <option value="Ciomas">Ciomas</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label for="gangguanJenis" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Jenis Gangguan</label>
+              <select id="gangguanJenis" required class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                <option value="Koneksi Lambat">Koneksi Lambat</option>
+                <option value="Lampu LOS Merah">Lampu LOS Merah</option>
+                <option value="Wi-Fi Tidak Terhubung">Wi-Fi Tidak Terhubung</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="gangguanKet" class="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">Keterangan Tambahan</label>
+            <textarea id="gangguanKet" rows="3" placeholder="Jelaskan kendala atau sejak kapan mulai terjadi..." class="w-full bg-[#080B09] border border-emerald-900/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
+          </div>
+
+          <button type="submit" id="btnGangguan" class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-black font-bold py-3 rounded-xl transition shadow-lg shadow-emerald-500/20">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            <span>Kirim Laporan &amp; Hubungi Teknisi</span>
+          </button>
+        </form>
+
+        <!-- Feedback Status Gangguan -->
+        <div id="feedbackGangguan" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-emerald-900/40 py-8 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+      <p>© 2026–2027 RCELL.NET JINOM BOGOR — Internet dari Tetangga.</p>
+      <div class="flex items-center gap-4">
+        <a href="#paket" class="hover:text-emerald-400 transition">Paket</a>
+        <button type="button" onclick="openServiceTab('tagihan')" class="hover:text-emerald-400 transition">Cek Tagihan</button>
+        <button type="button" onclick="openServiceTab('gangguan')" class="hover:text-emerald-400 transition">Lapor Gangguan</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Konfigurasi dan fungsi aplikasi -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
