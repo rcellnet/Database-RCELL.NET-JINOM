@@ -1,132 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portal Admin — RCELL.NET JINOM BOGOR</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark}*{font-family:Inter,sans-serif}body{background:#080d0a;color:#e5eee8}
-.glass{background:linear-gradient(145deg,rgba(20,35,27,.96),rgba(12,21,16,.96));border:1px solid rgba(52,211,153,.14);box-shadow:0 16px 50px rgba(0,0,0,.22)}
-.side-link{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:12px;color:#9ca3af;font-size:13px;font-weight:600;transition:.2s}
-.side-link:hover,.side-link.active{background:rgba(16,185,129,.13);color:#6ee7b7}
-.field{width:100%;background:#08100b;border:1px solid #244333;border-radius:11px;padding:10px 12px;color:#e5eee8;outline:none;font-size:13px}
-.field:focus{border-color:#10b981;box-shadow:0 0 0 3px #10b98120}
-.btn{border-radius:11px;padding:10px 14px;font-size:12px;font-weight:700;transition:.2s}.btn-green{background:#10b981;color:#04120b}.btn-green:hover{background:#34d399}.btn-muted{border:1px solid #294637;color:#cbd5d0}.btn-muted:hover{background:#173326}
-.pill{font-size:10px;padding:4px 8px;border-radius:99px;font-weight:700}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#82958a;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:13px 14px;border-bottom:1px solid #20372a}td{padding:14px;border-bottom:1px solid #1a2c21;font-size:12px}tr:hover td{background:#ffffff04}
-.page{display:none}.page.active{display:block;animation:up .22s ease}@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#28533d;border-radius:8px}
-@media(max-width:800px){#sidebar{transform:translateX(-100%);transition:.25s}#sidebar.open{transform:translateX(0)}#main{margin-left:0!important}.hide-mobile{display:none}}
-</style></head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Admin RCELL.NET | JINOM BOGOR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{background:#07110d;color:#e5eee8;font-family:Inter,system-ui,sans-serif}
+    .panel{background:#101d17;border:1px solid #244332;border-radius:18px}
+    .field{width:100%;background:#08140e;border:1px solid #31523d;border-radius:10px;padding:12px;color:#fff;outline:none}
+    .field:focus{border-color:#34d399;box-shadow:0 0 0 2px #34d39922}
+    .btn{background:#059669;color:#fff;padding:10px 15px;border-radius:10px;font-weight:700}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .muted{color:#9aafa2} th,td{padding:12px;text-align:left;border-bottom:1px solid #20382a;font-size:13px}
+    th{color:#9ab5a2;font-weight:600} .hidden{display:none!important}
+  </style>
+</head>
 <body class="min-h-screen">
-<!-- LOGIN -->
-<div id="loginScreen" class="min-h-screen flex items-center justify-center p-5" style="background:radial-gradient(ellipse at top,#123c29 0%,#080d0a 55%)">
- <div class="glass rounded-3xl p-7 sm:p-9 w-full max-w-md">
-  <div class="flex items-center gap-3 mb-8"><div class="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 grid place-items-center text-emerald-300"><i data-lucide="wifi"></i></div><div><div class="font-extrabold tracking-wide">RCELL.NET <span class="text-emerald-400">JINOM BOGOR</span></div><div class="text-xs text-gray-500 mt-1">Portal Administrasi</div></div></div>
-  <h1 class="text-2xl font-extrabold mb-2">Selamat datang, Admin</h1><p class="text-sm text-gray-400 mb-6">Masuk untuk mengelola layanan pelanggan.</p>
-  <form id="loginForm" class="space-y-4"><div><label class="text-xs text-gray-400 block mb-2">Username</label><input id="username" class="field" value="admin" autocomplete="username" required></div><div><label class="text-xs text-gray-400 block mb-2">Password</label><input id="password" class="field" type="password" placeholder="Masukkan password" autocomplete="current-password" required></div><p id="loginError" class="text-xs text-red-400 hidden">Username atau password salah.</p><button class="btn btn-green w-full py-3" type="submit">Masuk ke Dashboard <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button></form>
-  <div class="mt-5 p-3 rounded-xl bg-amber-400/5 border border-amber-400/20 text-[11px] text-amber-200/80">Mode demo: username <b>admin</b>, password <b>admin123</b>. Ganti autentikasi dengan server sebelum portal dipublikasikan.</div>
-  <a href="index.html" class="block text-center text-xs text-gray-500 hover:text-emerald-300 mt-6"><i data-lucide="external-link" class="inline w-3 h-3 mr-1"></i>Kembali ke halaman pelanggan</a>
- </div>
-</div>
-<div id="app" class="hidden">
- <aside id="sidebar" class="fixed z-40 inset-y-0 left-0 w-64 bg-[#0b130e] border-r border-emerald-900/40 p-5 flex flex-col">
-  <div class="flex items-center gap-3 px-1 mb-9"><div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 grid place-items-center"><i data-lucide="wifi"></i></div><div><div class="font-extrabold text-sm">RCELL.NET</div><div class="text-[10px] text-emerald-400 tracking-wider">ADMIN PANEL</div></div></div>
-  <div class="text-[10px] text-gray-600 font-bold tracking-widest px-3 mb-2">MENU UTAMA</div>
-  <nav class="space-y-1">
-   <button class="side-link active w-full" data-page="dashboard"><i data-lucide="layout-dashboard" class="w-4"></i>Dashboard</button>
-   <button class="side-link w-full" data-page="customers"><i data-lucide="users" class="w-4"></i>Data Pelanggan</button>
-   <button class="side-link w-full" data-page="registrations"><i data-lucide="user-plus" class="w-4"></i>Pendaftaran Baru <span id="newCount" class="ml-auto pill bg-emerald-400/15 text-emerald-300">0</span></button>
-   <button class="side-link w-full" data-page="vouchers"><i data-lucide="ticket" class="w-4"></i>Kode Voucher</button>
-   <button class="side-link w-full" data-page="billing"><i data-lucide="receipt" class="w-4"></i>Tagihan & Pembayaran</button>
-   <button class="side-link w-full" data-page="tickets"><i data-lucide="wrench" class="w-4"></i>Laporan Gangguan</button>
-  </nav>
-  <div class="text-[10px] text-gray-600 font-bold tracking-widest px-3 mt-7 mb-2">PENGELOLAAN</div>
-  <nav class="space-y-1"><button class="side-link w-full" data-page="packages"><i data-lucide="package" class="w-4"></i>Paket Wi-Fi</button><button class="side-link w-full" data-page="settings"><i data-lucide="settings" class="w-4"></i>Pengaturan</button></nav>
-  <div class="mt-auto glass rounded-2xl p-3"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-emerald-500/20 grid place-items-center text-emerald-300"><i data-lucide="shield-check" class="w-4"></i></div><div><div class="text-xs font-bold">Administrator</div><div class="text-[10px] text-gray-500">Akses lokal / demo</div></div></div><button id="logout" class="text-xs text-red-300 mt-4 hover:text-red-200"><i data-lucide="log-out" class="inline w-3 h-3 mr-1"></i>Keluar</button></div>
- </aside>
- <main id="main" class="ml-64 min-h-screen">
-  <header class="sticky top-0 z-30 bg-[#080d0a]/85 backdrop-blur-xl border-b border-emerald-900/30 px-5 sm:px-8 py-4 flex items-center justify-between">
-   <div class="flex items-center gap-3"><button id="menuBtn" class="md:hidden btn btn-muted !p-2"><i data-lucide="menu" class="w-4 h-4"></i></button><div><div id="pageTitle" class="font-extrabold">Dashboard</div><div class="text-[10px] text-gray-500 mt-1">RCELL.NET JINOM BOGOR · #InternetDariTetangga</div></div></div>
-   <div class="flex items-center gap-3"><span id="today" class="text-xs text-gray-500 hide-mobile"></span><div class="w-9 h-9 rounded-full bg-emerald-400/15 border border-emerald-400/20 grid place-items-center text-emerald-300"><i data-lucide="user-round" class="w-4"></i></div></div>
-  </header>
-  <div class="p-5 sm:p-8 max-w-[1500px] mx-auto">
-   <section id="dashboard" class="page active">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-7"><div><div class="text-emerald-400 text-xs font-bold mb-2">RINGKASAN OPERASIONAL</div><h1 class="text-2xl sm:text-3xl font-extrabold">Dashboard Admin</h1><p class="text-sm text-gray-500 mt-2">Pantau pelanggan, pendaftaran, tagihan, dan gangguan jaringan.</p></div><button onclick="showPage('registrations')" class="btn btn-green"><i data-lucide="plus" class="inline w-4 h-4 mr-1"></i>Kelola Pendaftaran</button></div>
-    <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-     <div class="glass rounded-2xl p-5"><div class="flex justify-between"><span class="text-xs text-gray-400">Total Pelanggan</span><i data-lucide="users" class="w-4 text-emerald-400"></i></div><div id="statCustomers" class="text-3xl font-extrabold mt-4">0</div><div class="text-[10px] text-gray-500 mt-2">Data pelanggan tersimpan</div></div>
-     <div class="glass rounded-2xl p-5"><div class="flex justify-between"><span class="text-xs text-gray-400">Pendaftaran Baru</span><i data-lucide="user-plus" class="w-4 text-sky-400"></i></div><div id="statNew" class="text-3xl font-extrabold mt-4">0</div><div class="text-[10px] text-gray-500 mt-2">Menunggu tindak lanjut</div></div>
-     <div class="glass rounded-2xl p-5"><div class="flex justify-between"><span class="text-xs text-gray-400">Tagihan Belum Lunas</span><i data-lucide="wallet" class="w-4 text-amber-300"></i></div><div id="statBills" class="text-3xl font-extrabold mt-4">0</div><div class="text-[10px] text-gray-500 mt-2">Perlu konfirmasi pembayaran</div></div>
-     <div class="glass rounded-2xl p-5"><div class="flex justify-between"><span class="text-xs text-gray-400">Gangguan Terbuka</span><i data-lucide="activity" class="w-4 text-rose-300"></i></div><div id="statTickets" class="text-3xl font-extrabold mt-4">0</div><div class="text-[10px] text-gray-500 mt-2">Perlu penanganan teknisi</div></div>
+  <section id="loginView" class="min-h-screen flex items-center justify-center p-5">
+    <div class="panel w-full max-w-md p-7 shadow-2xl">
+      <div class="text-emerald-400 text-xs tracking-[.25em] font-bold">RCELL.NET • JINOM BOGOR</div>
+      <h1 class="text-2xl font-extrabold mt-3">Portal Admin</h1>
+      <p class="muted text-sm mt-2 mb-6">Masuk menggunakan akun administrator yang tersimpan di server.</p>
+      <form id="loginForm" class="space-y-4">
+        <div><label class="block text-xs muted mb-2">Username</label><input id="username" class="field" autocomplete="username" required></div>
+        <div><label class="block text-xs muted mb-2">Password</label><input id="password" type="password" class="field" autocomplete="current-password" required></div>
+        <p id="loginError" class="text-sm text-red-300 hidden"></p>
+        <button id="loginButton" class="btn w-full" type="submit">Masuk ke Portal Admin</button>
+      </form>
+      <p class="muted text-xs mt-5">Akses diverifikasi oleh Google Apps Script. Jangan bagikan akun admin.</p>
     </div>
-    <div class="grid xl:grid-cols-3 gap-5"><div class="glass rounded-2xl p-5 xl:col-span-2"><div class="flex items-center justify-between mb-5"><div><h2 class="font-bold">Pendaftaran Terbaru</h2><p class="text-xs text-gray-500 mt-1">Daftar permintaan pemasangan terakhir</p></div><button onclick="showPage('registrations')" class="text-xs text-emerald-300">Lihat semua →</button></div><div id="recentRegs"></div></div>
-    <div class="glass rounded-2xl p-5"><h2 class="font-bold mb-1">Aksi Cepat</h2><p class="text-xs text-gray-500 mb-5">Akses fitur yang sering digunakan.</p><div class="space-y-2"><button onclick="showPage('customers');openAddCustomer()" class="btn btn-muted w-full text-left"><i data-lucide="user-round-plus" class="inline w-4 mr-2"></i>Tambah pelanggan</button><button onclick="showPage('vouchers');generateVoucher()" class="btn btn-muted w-full text-left"><i data-lucide="ticket" class="inline w-4 mr-2"></i>Buat kode voucher</button><button onclick="showPage('tickets')" class="btn btn-muted w-full text-left"><i data-lucide="wrench" class="inline w-4 mr-2"></i>Periksa gangguan</button><button onclick="exportCustomers()" class="btn btn-muted w-full text-left"><i data-lucide="download" class="inline w-4 mr-2"></i>Ekspor data pelanggan</button></div></div></div>
-   </section>
-   <section id="customers" class="page"><div class="flex flex-wrap justify-between items-end gap-3 mb-6"><div><h1 class="text-2xl font-extrabold">Data Pelanggan</h1><p class="text-sm text-gray-500 mt-2">Kelola status layanan dan informasi pelanggan.</p></div><button onclick="openAddCustomer()" class="btn btn-green"><i data-lucide="plus" class="inline w-4 mr-1"></i>Tambah Pelanggan</button></div><div class="glass rounded-2xl p-4"><input id="customerSearch" class="field max-w-sm mb-4" placeholder="Cari nama atau nomor WhatsApp..." oninput="renderCustomers()"><div id="customerTable" class="table-wrap"></div></div></section>
-   <section id="registrations" class="page"><div class="flex justify-between items-end gap-3 mb-6"><h1 class="text-2xl font-extrabold">Pendaftaran Baru</h1><p class="text-sm text-gray-500 mt-2">Tinjau permintaan pemasangan dan ubah menjadi pelanggan.</p></div><button onclick="addRegistration()" class="btn btn-green">+ Tambah Pendaftaran</button></div><div class="glass rounded-2xl p-4"><div id="registrationTable" class="table-wrap"></div></div></section>
-   <section id="vouchers" class="page"><div class="mb-6"><h1 class="text-2xl font-extrabold">Kode Voucher</h1><p class="text-sm text-gray-500 mt-2">Buat dan pantau kode voucher pelanggan baru.</p></div><div class="glass rounded-2xl p-5 mb-5"><div class="flex flex-wrap gap-3 items-end"><div class="flex-1 min-w-48"><label class="text-xs text-gray-400 block mb-2">Nama pelanggan (opsional)</label><input id="voucherName" class="field" placeholder="Nama pelanggan"></div><div class="w-36"><label class="text-xs text-gray-400 block mb-2">Masa berlaku</label><select id="voucherExpiry" class="field"><option value="7">7 hari</option><option value="14">14 hari</option><option value="30">30 hari</option></select></div><button onclick="generateVoucher()" class="btn btn-green"><i data-lucide="sparkles" class="inline w-4 mr-1"></i>Generate Voucher</button></div><div id="voucherResult" class="mt-4"></div></div><div class="glass rounded-2xl p-4"><div id="voucherTable" class="table-wrap"></div></div></section>
-   <section id="billing" class="page"><div class="mb-6"><h1 class="text-2xl font-extrabold">Tagihan & Pembayaran</h1><p class="text-sm text-gray-500 mt-2">Catat tagihan dan tandai pembayaran pelanggan.</p></div><div class="glass rounded-2xl p-4"><div id="billingTable" class="table-wrap"></div></div></section>
-   <section id="tickets" class="page"><div class="flex justify-between items-end gap-3 mb-6"><h1 class="text-2xl font-extrabold">Laporan Gangguan</h1><p class="text-sm text-gray-500 mt-2">Pantau keluhan dan progres penanganan teknisi.</p></div><button onclick="addTicket()" class="btn btn-green">+ Tambah Gangguan</button></div><div class="glass rounded-2xl p-4"><div id="ticketTable" class="table-wrap"></div></div></section>
-   <section id="packages" class="page"><div class="flex justify-between items-end gap-3 mb-6"><h1 class="text-2xl font-extrabold">Paket Wi-Fi</h1><p class="text-sm text-gray-500 mt-2">Kelola nama, harga, deskripsi, tambah dan hapus paket.</p></div><button onclick="addPackage()" class="btn btn-green">+ Tambah Paket</button></div><div id="packageList" class="grid md:grid-cols-3 gap-4"></div></section>
-   <section id="settings" class="page"><div class="mb-6"><h1 class="text-2xl font-extrabold">Pengaturan Portal</h1><p class="text-sm text-gray-500 mt-2">Pengaturan kontak admin dan informasi portal.</p></div><div class="glass rounded-2xl p-5 max-w-2xl"><form id="settingsForm" class="space-y-4"><div><label class="text-xs text-gray-400 block mb-2">Nomor WhatsApp Admin</label><input id="adminWa" class="field" placeholder="62812xxxxxxxx"></div><div><label class="text-xs text-gray-400 block mb-2">Nama Admin / Operator</label><input id="adminName" class="field" placeholder="Admin RCELL.NET"></div><button class="btn btn-green">Simpan Pengaturan</button></form><div class="border-t border-emerald-900/30 mt-6 pt-5"><div class="font-bold text-sm mb-2">Catatan integrasi</div><p class="text-xs text-gray-400 leading-6">Halaman pelanggan yang diunggah memuat <code>config.js</code> dan <code>app.js</code>, tetapi keduanya tidak disertakan dan belum ada URL backend. Karena itu, data pada portal ini tersimpan lokal di browser (localStorage), bukan otomatis tersinkron dengan perangkat pelanggan. Untuk operasional nyata diperlukan backend/database bersama dan autentikasi server.</p></div></div></section>
-  </div>
- </main>
-</div>
-<!-- Modal -->
-<div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 items-center justify-center"><div class="glass rounded-2xl p-6 w-full max-w-lg"><div class="flex justify-between items-center mb-5"><h3 id="modalTitle" class="font-extrabold">Tambah Pelanggan</h3><button onclick="closeModal()" class="text-gray-400"><i data-lucide="x"></i></button></div><form id="customerForm" class="space-y-3"><input id="cName" class="field" placeholder="Nama lengkap" required><input id="cWa" class="field" placeholder="Nomor WhatsApp" required><input id="cArea" class="field" placeholder="Wilayah" value="Bogor Barat"><select id="cPackage" class="field"><option>Paket Hemat</option><option>Paket Keluarga</option><option>Paket Bisnis / Gamers</option></select><select id="cStatus" class="field"><option>Aktif</option><option>Nonaktif</option><option>Menunggu pemasangan</option></select><button class="btn btn-green w-full">Simpan Pelanggan</button></form></div></div>
+  </section>
+
+  <main id="appView" class="hidden max-w-6xl mx-auto p-4 md:p-8">
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-7">
+      <div><div class="text-emerald-400 text-xs tracking-widest font-bold">RCELL.NET • JINOM BOGOR</div><h1 class="text-2xl font-extrabold mt-1">Dashboard Admin</h1><p id="welcome" class="muted text-sm mt-1"></p></div>
+      <button id="logoutButton" class="btn">Keluar</button>
+    </header>
+    <div id="notice" class="hidden panel p-4 mb-5 text-sm"></div>
+    <section class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="panel p-5"><div class="muted text-sm">Paket Wi-Fi</div><div id="packageCount" class="text-3xl font-bold mt-2">—</div></div>
+      <div class="panel p-5"><div class="muted text-sm">Keunggulan</div><div id="featureCount" class="text-3xl font-bold mt-2">—</div></div>
+      <div class="panel p-5"><div class="muted text-sm">Pendaftaran masuk</div><div id="registrationCount" class="text-3xl font-bold mt-2">—</div></div>
+    </section>
+    <section class="panel p-5 mb-6">
+      <div class="flex flex-wrap justify-between gap-3 items-center mb-4"><div><h2 class="font-bold text-lg">Pendaftaran Pelanggan</h2><p class="muted text-xs mt-1">Data dibaca langsung dari Google Sheets.</p></div><button id="refreshButton" class="btn">Muat ulang</button></div>
+      <div class="overflow-x-auto"><table class="w-full"><thead><tr><th>Tanggal</th><th>Nama</th><th>WhatsApp</th><th>Paket</th><th>Alamat</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="registrationRows"><tr><td colspan="7" class="muted">Memuat data…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel p-5 mb-6">
+      <h2 class="font-bold text-lg mb-1">Paket Wi-Fi Aktif</h2><p class="muted text-xs mb-4">Daftar paket yang saat ini tersimpan di server.</p>
+      <div id="packages" class="grid md:grid-cols-3 gap-3"></div>
+    </section>
+    <section class="panel p-5">
+      <h2 class="font-bold text-lg mb-4">Ganti Username dan Password Admin</h2>
+      <form id="credentialForm" class="grid md:grid-cols-2 gap-3">
+        <input id="oldPassword" class="field" type="password" placeholder="Password saat ini" required>
+        <input id="newUsername" class="field" placeholder="Username baru" minlength="3" required>
+        <input id="newPassword" class="field md:col-span-2" type="password" placeholder="Password baru (minimal 8 karakter)" minlength="8" required>
+        <button class="btn md:col-span-2" type="submit">Simpan Kredensial Baru</button>
+      </form>
+      <p class="muted text-xs mt-3">Setelah kredensial diganti, sesi ini akan berakhir dan Anda harus login kembali.</p>
+    </section>
+    <footer class="muted text-xs py-6">Portal Admin RCELL.NET • Sesi server berlaku maksimal 6 jam.</footer>
+  </main>
 <script>
-const KEY='rcell_jinom_admin_v1';
-const initial={customers:[{id:'RC001',name:'Budi Santoso',wa:'081234567890',area:'Bogor Barat',pack:'Paket Keluarga',status:'Aktif',bill:175000,paid:false},{id:'RC002',name:'Siti Aminah',wa:'081298765432',area:'Ciomas',pack:'Paket Hemat',status:'Aktif',bill:120000,paid:true}],registrations:[{id:'REG001',name:'Andi Wijaya',wa:'081311112222',area:'Bogor Barat',pack:'Paket Hemat',address:'Jl. Raya ... dekat masjid',status:'Menunggu',date:new Date().toISOString()}],vouchers:[],tickets:[{id:'TKT001',name:'Budi Santoso',wa:'081234567890',area:'Bogor Barat',type:'Koneksi Lambat',note:'Sejak pagi',status:'Diproses',date:new Date().toISOString()}],packages:[{name:'Paket Hemat',price:120000,desc:'2–4 perangkat · browsing harian'},{name:'Paket Keluarga',price:175000,desc:'4–7 perangkat · streaming & WFH'},{name:'Paket Bisnis / Gamers',price:250000,desc:'Usaha · CCTV · gaming'}],settings:{wa:'',name:'Admin RCELL.NET'}};
-let db=load();let editing=false;
-function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(initial)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-const money=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pill=s=>`<span class="pill ${s==='Aktif'||s==='Lunas'||s==='Selesai'||s==='Disetujui'?'bg-emerald-400/15 text-emerald-300':s==='Nonaktif'?'bg-gray-500/20 text-gray-300':'bg-amber-400/15 text-amber-200'}">${esc(s)}</span>`;
-function login(){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');renderAll()}
-document.getElementById('loginForm').onsubmit=e=>{e.preventDefault();if(username.value==='admin'&&password.value==='admin123'){login()}else loginError.classList.remove('hidden')};
-document.getElementById('logout').onclick=()=>{app.classList.add('hidden');loginScreen.classList.remove('hidden');password.value=''};
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));pageTitle.textContent=({dashboard:'Dashboard',customers:'Data Pelanggan',registrations:'Pendaftaran Baru',vouchers:'Kode Voucher',billing:'Tagihan & Pembayaran',tickets:'Laporan Gangguan',packages:'Paket Wi-Fi',settings:'Pengaturan Portal'})[id];sidebar.classList.remove('open');renderAll()}
-menuBtn.onclick=()=>sidebar.classList.toggle('open');
-function renderAll(){statCustomers.textContent=db.customers.length;statNew.textContent=db.registrations.filter(x=>x.status==='Menunggu').length;statBills.textContent=db.customers.filter(x=>!x.paid).length;statTickets.textContent=db.tickets.filter(x=>x.status!=='Selesai').length;newCount.textContent=db.registrations.filter(x=>x.status==='Menunggu').length;
-recentRegs.innerHTML=db.registrations.slice(-4).reverse().map(x=>`<div class="flex justify-between gap-3 py-3 border-b border-emerald-900/20"><div><div class="text-xs font-bold">${esc(x.name)}</div><div class="text-[10px] text-gray-500 mt-1">${esc(x.pack)} · ${esc(x.area)}</div></div>${pill(x.status)}</div>`).join('')||'<p class="text-xs text-gray-500">Belum ada pendaftaran.</p>';
-renderCustomers();renderRegs();renderVouchers();renderBills();renderTickets();renderPackages();adminWa.value=db.settings.wa;adminName.value=db.settings.name}
-function renderCustomers(){let q=(customerSearch?.value||'').toLowerCase();customerTable.innerHTML=table(['ID','Nama','WhatsApp','Wilayah','Paket','Status','Aksi'],db.customers.filter(x=>(x.name+x.wa).toLowerCase().includes(q)).map(x=>[esc(x.id),`<b>${esc(x.name)}</b>`,esc(x.wa),esc(x.area),esc(x.pack),pill(x.status),`<button class="text-emerald-300 mr-2" onclick="editCustomer('${x.id}')">Edit</button><button class="text-red-300" onclick="removeCustomer('${x.id}')">Hapus</button>`]))}
-function renderRegs(){registrationTable.innerHTML=table(['ID','Nama','Kontak','Wilayah','Paket','Alamat','Status','Aksi'],db.registrations.map(x=>[esc(x.id),`<b>${esc(x.name)}</b>`,esc(x.wa),esc(x.area),esc(x.pack),esc(x.address),pill(x.status),`<button class="text-emerald-300 mr-2" onclick="approveReg('${x.id}')">Setujui</button><button class="text-sky-300 mr-2" onclick="editRegistration('${x.id}')">Edit</button><button class="text-red-300" onclick="deleteRegistration('${x.id}')">Hapus</button>`]))}
-function renderVouchers(){voucherTable.innerHTML=table(['Kode Voucher','Pelanggan','Dibuat','Berlaku sampai','Status','Aksi'],db.vouchers.map(x=>[ `<b class="text-emerald-300 tracking-wider">${esc(x.code)}</b>`,esc(x.name||'Belum ditentukan'),new Date(x.created).toLocaleDateString('id-ID'),new Date(x.expires).toLocaleDateString('id-ID'),pill(x.used?'Terpakai':'Aktif'),`<button class="text-emerald-300 mr-2" onclick="copyVoucher('${x.code}')">Salin</button><button class="text-red-300" onclick="deleteVoucher('${x.id}')">Hapus</button>`]))}
-function renderBills(){billingTable.innerHTML=table(['Pelanggan','Paket','Tagihan','Status','Aksi'],db.customers.map(x=>[esc(x.name),esc(x.pack),money(x.bill),pill(x.paid?'Lunas':'Belum Lunas'),`<button class="text-emerald-300 mr-2" onclick="togglePaid('${x.id}')">${x.paid?'Batalkan lunas':'Tandai lunas'}</button><button class="text-sky-300" onclick="editBill('${x.id}')">Edit tagihan</button>`]))}
-function renderTickets(){ticketTable.innerHTML=table(['ID','Pelanggan','WhatsApp','Wilayah','Gangguan','Keterangan','Status','Aksi'],db.tickets.map(x=>[esc(x.id),esc(x.name),esc(x.wa),esc(x.area),esc(x.type),esc(x.note),pill(x.status),`<button class="text-emerald-300 mr-2" onclick="resolveTicket('${x.id}')">${x.status==='Selesai'?'Buka kembali':'Tandai selesai'}</button><button class="text-sky-300 mr-2" onclick="editTicket('${x.id}')">Edit</button><button class="text-red-300" onclick="deleteTicket('${x.id}')">Hapus</button>`]))}
-function renderPackages(){packageList.innerHTML=db.packages.map((x,i)=>`<div class="glass rounded-2xl p-5"><div class="text-xs text-emerald-300 mb-2">PAKET INTERNET</div><div class="font-extrabold text-lg">${esc(x.name)}</div><div class="text-2xl font-extrabold mt-4 text-emerald-300">${money(x.price)}<span class="text-xs text-gray-500">/bln</span></div><p class="text-xs text-gray-500 mt-2">${esc(x.desc)}</p><div class="flex gap-2 mt-5"><button onclick="editPackage(${i})" class="btn btn-muted">Edit</button><button onclick="deletePackage(${i})" class="btn btn-muted text-red-300">Hapus</button></div></div>`).join('')}
-function table(headers,rows){if(!rows.length)return '<div class="text-center py-10 text-xs text-gray-500">Belum ada data.</div>';return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
-function openAddCustomer(){editing=false;customerForm.reset();modalTitle.textContent='Tambah Pelanggan';modal.classList.remove('hidden');modal.classList.add('flex')}
-function editCustomer(id){let x=db.customers.find(c=>c.id===id);editing=id;cName.value=x.name;cWa.value=x.wa;cArea.value=x.area;cPackage.value=x.pack;cStatus.value=x.status;modalTitle.textContent='Edit Pelanggan';modal.classList.remove('hidden');modal.classList.add('flex')}
-function closeModal(){modal.classList.add('hidden');modal.classList.remove('flex')}
-customerForm.onsubmit=e=>{e.preventDefault();let x={id:editing||'RC'+Date.now().toString().slice(-6),name:cName.value,wa:cWa.value,area:cArea.value,pack:cPackage.value,status:cStatus.value,bill:db.packages.find(p=>p.name===cPackage.value)?.price||120000,paid:false};if(editing){let i=db.customers.findIndex(c=>c.id===editing);db.customers[i]={...db.customers[i],...x}}else db.customers.push(x);save();closeModal()};
-function removeCustomer(id){if(confirm('Hapus data pelanggan ini?')){db.customers=db.customers.filter(x=>x.id!==id);save()}}
-function approveReg(id){let x=db.registrations.find(r=>r.id===id);if(!x)return;x.status='Disetujui';if(!db.customers.some(c=>c.wa===x.wa))db.customers.push({id:'RC'+Date.now().toString().slice(-6),name:x.name,wa:x.wa,area:x.area,pack:x.pack,status:'Aktif',bill:db.packages.find(p=>p.name===x.pack)?.price||120000,paid:false});save();alert('Pendaftaran disetujui dan ditambahkan ke data pelanggan.')}
-function dismissReg(id){let x=db.registrations.find(r=>r.id===id);if(x){x.status='Ditolak';save()}}
-function generateVoucher(){let chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code='JINOM-';for(let i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];let days=Number(voucherExpiry?.value||7),now=new Date();let v={id:'V'+Date.now(),code,name:voucherName?.value||'',created:now.toISOString(),expires:new Date(now.getTime()+days*86400000).toISOString(),used:false};db.vouchers.push(v);save();if(voucherResult)voucherResult.innerHTML=`<div class="rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-4 flex flex-wrap items-center justify-between gap-3"><div><div class="text-[10px] text-gray-400">VOUCHER BERHASIL DIBUAT</div><div class="text-xl font-extrabold tracking-widest text-emerald-300 mt-1">${code}</div></div><button onclick="copyVoucher('${code}')" class="btn btn-green">Salin kode</button></div>`}
-function copyVoucher(code){navigator.clipboard?.writeText(code).then(()=>alert('Kode voucher disalin: '+code)).catch(()=>prompt('Salin kode voucher:',code))}
-function deleteVoucher(id){if(confirm('Hapus voucher?')){db.vouchers=db.vouchers.filter(x=>x.id!==id);save()}}
-function togglePaid(id){let x=db.customers.find(c=>c.id===id);x.paid=!x.paid;save()}
-function resolveTicket(id){let x=db.tickets.find(c=>c.id===id);x.status=x.status==='Selesai'?'Diproses':'Selesai';save()}
-function editPackage(i){let x=db.packages[i],v=prompt('Harga baru untuk '+x.name,x.price);if(v!==null&&Number(v)>0){x.price=Number(v);save()}}
-function exportCustomers(){let rows=[['ID','Nama','WhatsApp','Wilayah','Paket','Status','Tagihan','Pembayaran'],...db.customers.map(x=>[x.id,x.name,x.wa,x.area,x.pack,x.status,x.bill,x.paid?'Lunas':'Belum Lunas'])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='data-pelanggan-rcell.csv';a.click();URL.revokeObjectURL(a.href)}
-settingsForm.onsubmit=e=>{e.preventDefault();db.settings={wa:adminWa.value,name:adminName.value};save();alert('Pengaturan tersimpan di browser ini.')}
-today.textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-lucide.createIcons();
-</script></body></html>
-<script>
-function addRegistration(){const name=prompt('Nama calon pelanggan:');if(!name)return;const wa=prompt('Nomor WhatsApp:')||'';const area=prompt('Wilayah:','Bogor')||'Bogor';const pack=prompt('Paket:',db.packages[0]?.name||'Paket Hemat')||'';const address=prompt('Alamat pemasangan:')||'';db.registrations.push({id:'REG'+Date.now(),name,wa,area,pack,address,status:'Menunggu',date:new Date().toISOString()});save()}
-function editRegistration(id){const x=db.registrations.find(r=>r.id===id);if(!x)return;for(const [k,label] of [['name','Nama'],['wa','WhatsApp'],['area','Wilayah'],['pack','Paket'],['address','Alamat']]){const v=prompt(label,x[k]||'');if(v===null)return;x[k]=v}save()}
-function deleteRegistration(id){if(confirm('Hapus pendaftaran ini?')){db.registrations=db.registrations.filter(x=>x.id!==id);save()}}
-function addTicket(){const name=prompt('Nama pelanggan:');if(!name)return;const wa=prompt('Nomor WhatsApp:')||'';const area=prompt('Wilayah:','Bogor')||'Bogor';const type=prompt('Jenis gangguan:','Koneksi Lambat')||'Gangguan';const note=prompt('Keterangan:')||'';db.tickets.push({id:'TKT'+Date.now(),name,wa,area,type,note,status:'Menunggu',date:new Date().toISOString()});save()}
-function editTicket(id){const x=db.tickets.find(t=>t.id===id);if(!x)return;for(const [k,label] of [['name','Nama pelanggan'],['wa','WhatsApp'],['area','Wilayah'],['type','Jenis gangguan'],['note','Keterangan'],['status','Status']]){const v=prompt(label,x[k]||'');if(v===null)return;x[k]=v}save()}
-function deleteTicket(id){if(confirm('Hapus laporan gangguan ini?')){db.tickets=db.tickets.filter(x=>x.id!==id);save()}}
-function editBill(id){const x=db.customers.find(c=>c.id===id);if(!x)return;const v=prompt('Nominal tagihan baru:',x.bill);if(v!==null&&Number(v)>=0){x.bill=Number(v);save()}}
-function editPackage(i){const x=db.packages[i];if(!x)return;const name=prompt('Nama paket:',x.name);if(name===null)return;const price=prompt('Harga paket:',x.price);if(price===null||Number(price)<=0)return;const desc=prompt('Deskripsi paket:',x.desc);if(desc===null)return;Object.assign(x,{name,price:Number(price),desc});save()}
-function addPackage(){const name=prompt('Nama paket baru:');if(!name)return;if(db.packages.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert('Nama paket sudah ada.');const price=prompt('Harga paket (angka):','150000');if(price===null||Number(price)<=0)return;const desc=prompt('Deskripsi paket:','');db.packages.push({name,price:Number(price),desc:desc||''});save()}
-function deletePackage(i){if(!db.packages[i])return;if(confirm('Hapus paket '+db.packages[i].name+'?')){db.packages.splice(i,1);save()}}
+  let adminToken = '';
+  const $ = id => document.getElementById(id);
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function callServer(method, ...args) {
+    return new Promise((resolve, reject) => {
+      if (!google || !google.script || !google.script.run) return reject(new Error('Halaman admin harus dibuka dari URL Web App Google Apps Script.'));
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))[method](...args);
+    });
+  }
+  function showNotice(message, isError=false) { $('notice').textContent=message; $('notice').classList.remove('hidden'); $('notice').style.color=isError?'#fca5a5':'#a7f3d0'; }
+  function showLogin() { adminToken=''; $('appView').classList.add('hidden'); $('loginView').classList.remove('hidden'); $('password').value=''; }
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('loginError').classList.add('hidden'); $('loginButton').disabled=true; $('loginButton').textContent='Memeriksa…';
+    try {
+      const result=await callServer('adminLogin',$('username').value,$('password').value);
+      adminToken=result.token; $('welcome').textContent='Login sebagai '+result.username;
+      $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden'); await loadDashboard();
+    } catch(err) { $('loginError').textContent=err.message; $('loginError').classList.remove('hidden'); }
+    finally { $('loginButton').disabled=false; $('loginButton').textContent='Masuk ke Portal Admin'; }
+  });
+  async function loadDashboard() {
+    try {
+      const data=await callServer('adminGetData',adminToken);
+      const regs=Array.isArray(data.registrations)?data.registrations:[];
+      const packages=Array.isArray(data.packages)?data.packages:[];
+      const features=Array.isArray(data.features)?data.features:[];
+      $('packageCount').textContent=packages.length; $('featureCount').textContent=features.length; $('registrationCount').textContent=regs.length;
+      $('registrationRows').innerHTML=regs.length?regs.map(r=>`<tr><td>${escapeHtml(r.date)}</td><td class="font-semibold">${escapeHtml(r.name)}</td><td>${escapeHtml(r.phone)}</td><td>${escapeHtml(r.package)}</td><td>${escapeHtml(r.address)}</td><td>${escapeHtml(r.status)}</td><td><select class="field min-w-32" onchange="changeStatus('${escapeHtml(r.id)}',this.value)"><option value="">Ubah status…</option>${['Baru','Diproses','Survey','Terpasang','Ditolak'].map(s=>`<option ${r.status===s?'selected':''} value="${s}">${s}</option>`).join('')}</select><button class="text-red-300 text-xs mt-2" onclick="deleteRegistration('${escapeHtml(r.id)}')">Hapus</button></td></tr>`).join(''):'<tr><td colspan="7" class="muted">Belum ada pendaftaran.</td></tr>';
+      $('packages').innerHTML=packages.map(p=>`<div class="rounded-xl border border-emerald-900 p-4"><div class="text-emerald-300 font-bold">${escapeHtml(p.speed)}</div><div class="text-xl font-extrabold mt-2">Rp ${Number(p.price||0).toLocaleString('id-ID')}</div><div class="muted text-xs mt-2">${escapeHtml(p.badge||'')}</div><p class="muted text-xs mt-2">${escapeHtml(p.desc||'')}</p></div>`).join('')||'<p class="muted text-sm">Belum ada paket.</p>';
+      $('notice').classList.add('hidden');
+    } catch(err) { showNotice(err.message,true); if(/sesi admin berakhir/i.test(err.message)) showLogin(); }
+  }
+  async function changeStatus(id,status) { if(!status)return; try { await callServer('adminUpdateRegistrationStatus',adminToken,id,status); showNotice('Status pendaftaran berhasil diperbarui.'); await loadDashboard(); } catch(err){showNotice(err.message,true);} }
+  async function deleteRegistration(id) { if(!confirm('Hapus data pendaftaran ini?'))return; try { await callServer('adminDeleteRegistration',adminToken,id); showNotice('Data pendaftaran dihapus.'); await loadDashboard(); } catch(err){showNotice(err.message,true);} }
+  $('refreshButton').onclick=loadDashboard;
+  $('logoutButton').onclick=async()=>{try{await callServer('adminLogout',adminToken);}catch(e){} showLogin();};
+  $('credentialForm').addEventListener('submit',async e=>{e.preventDefault();try{await callServer('adminChangeCredentials',adminToken,$('oldPassword').value,$('newUsername').value,$('newPassword').value);alert('Kredensial berhasil diganti. Silakan login kembali.');showLogin();}catch(err){showNotice(err.message,true);}});
 </script>
+</body>
+</html>
